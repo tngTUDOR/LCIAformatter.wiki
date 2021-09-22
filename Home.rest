@@ -1,0 +1,310 @@
+lciafmt package API documentation
+*********************************
+
+
+Submodules
+==========
+
+
+lciafmt.cache module
+====================
+
+Functions to support storing and retrieving files from local cache
+
+lciafmt.cache.clear()
+
+   Delete the cached files.
+
+lciafmt.cache.download(url: str, file: str) -> str
+
+   Downloads the resource with the given URL to a file with the given
+   name and returns the full file path to the downloaded resource.
+
+lciafmt.cache.exists(file_name: str) -> bool
+
+   Returns true when a file with the given name exists in this folder.
+
+lciafmt.cache.get_folder(create=False) -> str
+
+   Returns the path to the folder where cached files are stored.
+
+lciafmt.cache.get_or_download(file: str, url: str) -> str
+
+   Checks for local version of path or file or downloads if not
+   present.
+
+lciafmt.cache.get_path(file_name: str) -> str
+
+   Returns the full file path to a file with the given name in the
+   cache folder.
+
+
+lciafmt.df module
+=================
+
+Functions to support generating a dataframe from list of elements
+
+lciafmt.df.as_list(df: pandas.core.frame.DataFrame, row=- 1) -> list
+
+   Converts the given data frame into a list of lists. When the *row*
+   paremeter is given with a value >= 0, only that row is extracted as
+   list from the data frame.
+
+lciafmt.df.data_frame(records: list) -> pandas.core.frame.DataFrame
+
+   Convert the given list of lists into a data frame.
+
+lciafmt.df.record(records: list, method='', method_uuid='', indicator='', indicator_uuid='', indicator_unit='', flow='', flow_uuid='', flow_category='', flow_unit='', cas_number='', location='', location_uuid='', factor=0.0) -> list
+
+   Append a new row to the given list (which may be the empty list).
+
+
+lciafmt.endpoint module
+=======================
+
+Functions to generate user specified endpoint functions from one or
+more LCIA methods
+
+lciafmt.endpoint.apply_endpoints(endpoints, matching_fields=['Indicator'])
+
+   Returns a dataframe in LCIAmethod format that contains endpoint
+   factors
+      based on conversion factors supplied in passed param
+      'endpoints'.
+
+   param endpoints must conform to Endpoints specs param
+   matching_fields: list of fields on which to apply unique endpoint
+   conversions
+
+
+lciafmt.fedefl_inventory module
+===============================
+
+This module contains functions needed to develop life cycle inventory
+methods from the EPA Federal Elementary Flow List (fedelemflowlist)
+(https://github.com/USEPA/Federal-LCA-Commons-Elementary-Flow-List)
+
+lciafmt.fedefl_inventory.get(subset=None) -> pandas.core.frame.DataFrame
+
+   Returns a dataframe of inventory based methods. :param subset: a
+   list of dictionary keys from available inventories, if none
+   selected all availabile inventories will be generated :return: df
+   in standard LCIAmethod format
+
+
+lciafmt.fmap module
+===================
+
+Functions to support flow mapping for lcia methods
+
+class lciafmt.fmap.Mapper(df: pandas.core.frame.DataFrame, system=None, mapping=None, preserve_unmapped=False, case_insensitive=False)
+
+   Bases: "object"
+
+   run() -> pandas.core.frame.DataFrame
+
+lciafmt.fmap.norm_category(category_path: str) -> str
+
+lciafmt.fmap.supported_mapping_systems() -> list
+
+
+lciafmt.iw module
+=================
+
+This module contains functions needed to compile LCIA methods from
+ImpactWorld+
+
+lciafmt.iw.get(file=None, url=None) -> pandas.core.frame.DataFrame
+
+   Download Access file and call read function to transfer into
+   dataframe
+
+lciafmt.iw.update_context(df_context) -> pandas.core.frame.DataFrame
+
+   replaces unspecified air and water flows for impact categories that
+   don't rely on sub-compartments for  characterization factor
+   selection.
+
+
+lciafmt.jsonld module
+=====================
+
+Functions to support generating JSONLD files for lciafmt
+
+class lciafmt.jsonld.Writer(zip_file: str)
+
+   Bases: "object"
+
+   write(df: pandas.core.frame.DataFrame, write_flows=False)
+
+
+lciafmt.recipe module
+=====================
+
+This module contains functions needed to compile LCIA methods from the
+ReCiPe model
+
+lciafmt.recipe.get(add_factors_for_missing_contexts=True, endpoint=True, summary=False, file=None, url=None) -> pandas.core.frame.DataFrame
+
+   Downloads and processes the ReCiPe impact method.
+
+
+lciafmt.traci module
+====================
+
+This module contains functions needed to compile LCIA methods from
+EPA's Tool for Reduction and Assessment of Chemicals and Other
+Environmental Impacts (TRACI)
+
+lciafmt.traci.get(add_factors_for_missing_contexts=True, file=None, url=None) -> pandas.core.frame.DataFrame
+
+   Downloads and processes the TRACI impact method.
+
+
+lciafmt.util module
+===================
+
+This module contains common functions for processing LCIA methods
+
+lciafmt.util.aggregate_factors_for_primary_contexts(df) -> pandas.core.frame.DataFrame
+
+   When factors don't exist for flow categories with only a primary
+   context, like "air", but do exist for 1 or more categories where
+   secondary contexts are present, like "air/urban", then this
+   function creates factors for that primary context as an average of
+   the factors from flows with the same secondary context. NOTE this
+   will overwrite factors if they already exist :param df: a pandas
+   dataframe for an LCIA method :return: a pandas dataframe for an
+   LCIA method
+
+lciafmt.util.check_as_class(method_id)
+
+lciafmt.util.collapse_indicators(df) -> pandas.core.frame.DataFrame
+
+   For a given flow for an indicator, only one characterization factor
+   should be present. In some cases, due to lack of detail in target
+   flow list, this assumption is invalid. This function collapses
+   those instances and returns an average characterization factor
+
+lciafmt.util.compile_metadata(method_id)
+
+   Compiles metadata for a method before saving
+
+lciafmt.util.format_cas(cas) -> str
+
+   In LCIA method sheets CAS numbers are often saved as numbers. This
+   function formats such numbers to strings that matches the general
+   format of a CAS numner. It also handles other cases like None
+   values etc.
+
+lciafmt.util.generate_method_description(name: str) -> str
+
+lciafmt.util.get_modification(source, name) -> pandas.core.frame.DataFrame
+
+   Returns a dataframe of modified CFs based on csv
+
+lciafmt.util.is_empty_str(s: str) -> bool
+
+lciafmt.util.is_non_empty_str(s: str) -> bool
+
+   Tests if the given parameter is a non-empty string.
+
+lciafmt.util.make_uuid(*args: str) -> str
+
+lciafmt.util.read_method(method_id)
+
+   Returns the method stored in output.
+
+lciafmt.util.save_json(method_id, mapped_data, method=None)
+
+   Saves a method as json file in the outputpath param method: str
+   name of method to subset the passed mapped_data
+
+lciafmt.util.set_lcia_method_meta(method_id)
+
+lciafmt.util.store_method(df, method_id)
+
+   Prints the method as a dataframe to parquet file
+
+
+lciafmt.xls module
+==================
+
+Functions to support reading Microsoft Excel files for lciafmt
+
+lciafmt.xls.cell_f64(cell: openpyxl.worksheet.worksheet.Worksheet.cell) -> float
+
+lciafmt.xls.cell_str(cell: openpyxl.worksheet.worksheet.Worksheet.cell) -> str
+
+
+Module contents
+===============
+
+Public API for lciafmt
+
+class lciafmt.Method(value)
+
+   Bases: "enum.Enum"
+
+   An enumeration.
+
+   FEDEFL_INV = 'FEDEFL Inventory'
+
+   ImpactWorld = 'ImpactWorld'
+
+   RECIPE_2016 = 'ReCiPe 2016'
+
+   TRACI = 'TRACI 2.1'
+
+   get_class()
+
+   get_filename()
+
+   get_metadata()
+
+   get_path()
+
+lciafmt.clear_cache()
+
+lciafmt.generate_endpoints(file, name=None, matching_fields=['Indicator'])
+
+   Generates an endpoint method for a supplied file based on specs
+
+lciafmt.get_mapped_method(method_id, indicators=None, methods=None)
+
+   Obtains a mapped method stored as parquet, if that file does not
+   exist locally, it is generated
+
+lciafmt.get_method(method_id, add_factors_for_missing_contexts=True, endpoint=True, summary=False, file=None, subset=None, url=None) -> pandas.core.frame.DataFrame
+
+   Returns the data frame of the method with the given ID. You can get
+   the IDs of the supported methods from the *supported_methods*
+   function or directly use the constants defined in the Method
+   enumeration type.
+
+lciafmt.map_flows(df: pandas.core.frame.DataFrame, system=None, mapping=None, preserve_unmapped=False, case_insensitive=False) -> pandas.core.frame.DataFrame
+
+   Maps the flows in the given data frame using the named target
+   mapping 'system' from fedelemflowlist. Alternatively a mapping file
+   can be passed using 'mapping' in the form of a dataframe meeting
+   the mapping specifications. It returns a new data frame with the
+   mapped flows.
+
+lciafmt.supported_indicators(method_id)
+
+   Returns a list of indicators for the identified method.
+
+lciafmt.supported_mapping_systems() -> list
+
+   Returns the mapping systems that are supported in the *map_flows*
+   function.
+
+lciafmt.supported_methods() -> list
+
+   Returns a list of dictionaries that contain meta-data of the
+   supported LCIA methods.
+
+lciafmt.to_jsonld(df: pandas.core.frame.DataFrame, zip_file: str, write_flows=False)
+
+   Generates a JSONLD file of the methods passed as dataframe.
+
